@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咖啡机百科 — 探索咖啡的艺术与科学</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --brown-dark: #3E1F00;
+  --brown-mid: #6B3A2A;
+  --brown-light: #C8956C;
+  --cream: #F5E6D3;
+  --cream-light: #FAF3EC;
+  --gold: #D4A853;
+  --gold-light: #E8C97A;
+  --text-dark: #2C1810;
+  --text-mid: #5C3D2E;
+  --text-light: #8B6355;
+  --white: #FFFFFF;
+  --shadow: 0 8px 32px rgba(62,31,0,0.15);
+  --shadow-hover: 0 16px 48px rgba(62,31,0,0.25);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: all 0.3s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--cream-light);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+/* ===== NAVBAR ===== */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(62,31,0,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212,168,83,0.3);
+  transition: var(--transition);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-logo i { font-size: 1.2rem; }
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+}
+
+.nav-links a {
+  color: rgba(245,230,211,0.85);
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: var(--transition);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: rgba(212,168,83,0.2);
+  color: var(--gold);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--cream);
+  transition: var(--transition);
+  border-radius: 2px;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ===== SECTION BASICS ===== */
+section { padding: 96px 24px; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--brown-dark);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-light);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* ===== FADE-IN ANIMATION ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fade-in-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--brown-dark) 0%, #5C2E10 40%, var(--brown-mid) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 24px 40px;
+}
+
+.hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(212,168,83,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(200,149,108,0.1) 0%, transparent 40%),
+    radial-gradient(circle at 60% 80%, rgba(212,168,83,0.06) 0%, transparent 30%);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  gap: 32px;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212,168,83,0.15);
+  border: 1px solid rgba(212,168,83,0.4);
+  color: var(--gold-light);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  animation: fadeDown 0.8s ease 0.2s both;
+}
+
+.hero-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--white);
+  line-height: 1.1;
+  animation: fadeDown 0.8s ease 0.4s both;
+}
+
+.hero-title span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(245,230,211,0.8);
+  max-width: 560px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-weight: 300;
+  animation: fadeDown 0.8s ease 0.6s both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeDown 0.8s ease 0.8s both;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--brown-dark);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(212,168,83,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--cream);
+  border: 2px solid rgba(245,230,211,0.4);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-outline:hover {
+  border-color: var(--cream);
+  background: rgba(245,230,211,0.1);
+  transform: translateY(-2px);
+}
+
+/* Coffee Machine SVG Art */
+.hero-illustration {
+  animation: fadeDown 1s ease 0.3s both;
+}
+
+.hero-machine-svg {
+  width: 220px;
+  height: 260px;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+}
+
+.steam-path {
+  animation: steam 2.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.steam-path:nth-child(2) { animation-delay: 0.5s; }
+.steam-path:nth-child(3) { animation-delay: 1s; }
+
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(0) scaleX(1); }
+  30% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-30px) scaleX(1.5); }
+}
+
+.drip-drop {
+  animation: drip 2s ease-in infinite;
+}
+
+@keyframes drip {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(18px); opacity: 0; }
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(245,230,211,0.5);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-decoration: none;
+  animation: bounceDown 2s ease infinite;
+}
+
+.hero-scroll i { font-size: 1.2rem; }
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== HISTORY TIMELINE ===== */
+#history {
+  background: var(--white);
+}
+
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), var(--brown-light));
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: calc(50% + 40px);
+  margin-bottom: 48px;
+  position: relative;
+}
+
+.timeline-item:nth-child(even) {
+  justify-content: flex-start;
+  padding-right: 0;
+  padding-left: calc(50% + 40px);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 48px;
+  background: var(--brown-dark);
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 1.1rem;
+  z-index: 2;
+  transition: var(--transition);
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--gold);
+  color: var(--brown-dark);
+  transform: translateX(-50%) scale(1.15);
+}
+
+.timeline-card {
+  background: var(--cream-light);
+  border: 1px solid rgba(200,149,108,0.2);
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 360px;
+  transition: var(--transition);
+}
+
+.timeline-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+}
+
+.timeline-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.timeline-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  margin-bottom: 8px;
+}
+
+.timeline-desc {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ===== TYPES SECTION ===== */
+#types {
+  background: var(--cream-light);
+}
+
+.types-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.type-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(62,31,0,0.08);
+  transition: var(--transition);
+  border: 1px solid rgba(200,149,108,0.15);
+}
+
+.type-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.type-card-header {
+  padding: 32px 28px 20px;
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.type-card-header::before {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 100px; height: 100px;
+  background: rgba(212,168,83,0.1);
+  border-radius: 50%;
+}
+
+.type-emoji {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.type-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+.type-name-en {
+  font-size: 0.8rem;
+  color: rgba(245,230,211,0.7);
+  letter-spacing: 1px;
+  display: block;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.type-card-body {
+  padding: 24px 28px;
+}
+
+.type-desc {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.type-pros-cons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.pros, .cons {
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.pros {
+  background: rgba(76,175,80,0.08);
+  border: 1px solid rgba(76,175,80,0.2);
+}
+
+.cons {
+  background: rgba(244,67,54,0.06);
+  border: 1px solid rgba(244,67,54,0.15);
+}
+
+.pros-cons-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pros .pros-cons-title { color: #2E7D32; }
+.cons .pros-cons-title { color: #C62828; }
+
+.pros-cons-list {
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--text-mid);
+}
+
+.pros-cons-list li {
+  margin-bottom: 4px;
+  padding-left: 12px;
+  position: relative;
+}
+
+.pros-cons-list li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--text-light);
+}
+
+/* ===== HOW IT WORKS ===== */
+#howItWorks {
+  background: var(--brown-dark);
+  color: var(--cream);
+}
+
+#howItWorks .section-title { color: var(--cream); }
+#howItWorks .section-subtitle { color: rgba(245,230,211,0.7); }
+
+.steps-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(245,230,211,0.1);
+  position: relative;
+}
+
+.step-item:last-child { border-bottom: none; }
+
+.step-number-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-number {
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--gold);
+  font-weight: 700;
+  transition: var(--transition);
+  background: rgba(212,168,83,0.05);
+}
+
+.step-item:hover .step-number {
+  background: var(--gold);
+  color: var(--brown-dark);
+  box-shadow: 0 0 24px rgba(212,168,83,0.4);
+}
+
+.step-connector {
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  flex-shrink: 0;
+}
+
+.step-item:last-child .step-connector { display: none; }
+
+.step-content { padding-top: 8px; }
+
+.step-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  display: block;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.step-item:nth-child(2) .step-icon { animation-delay: 0.5s; }
+.step-item:nth-child(3) .step-icon { animation-delay: 1s; }
+.step-item:nth-child(4) .step-icon { animation-delay: 1.5s; }
+.step-item:nth-child(5) .step-icon { animation-delay: 2s; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.step-title {
+  font-size: 1.2rem;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+  font-family: 'Playfair Display', serif;
+}
+
+.step-desc {
+  font-size: 0.92rem;
+  color: rgba(245,230,211,0.75);
+  line-height: 1.7;
+}
+
+.step-detail {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: rgba(245,230,211,0.05);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.85rem;
+  color: rgba(245,230,211,0.6);
+}
+
+/* ===== COFFEE BEANS ===== */
+#beans {
+  background: var(--white);
+}
+
+.roast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto 64px;
+}
+
+.roast-card {
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: default;
+}
+
+.roast-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.roast-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+
+.roast-light {
+  background: linear-gradient(135deg, #FFF8F0, #FFE4C4);
+  border: 2px solid #F0C080;
+}
+
+.roast-medium {
+  background: linear-gradient(135deg, #F5DEB3, #D2956A);
+  border: 2px solid #C8956C;
+}
+
+.roast-dark {
+  background: linear-gradient(135deg, #8B4513, #3E1F00);
+  border: 2px solid #5C2E10;
+  color: var(--cream);
+}
+
+.roast-bean {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+  transition: transform 0.3s ease;
+}
+
+.roast-card:hover .roast-bean { transform: scale(1.15) rotate(5deg); }
+
+.roast-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-family: 'Playfair Display', serif;
+}
+
+.roast-light .roast-name { color: #6B3A2A; }
+.roast-medium .roast-name { color: #3E1F00; }
+.roast-dark .roast-name { color: var(--gold-light); }
+
+.roast-temp {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.roast-light .roast-temp { background: rgba(107,58,42,0.15); color: #6B3A2A; }
+.roast-medium .roast-temp { background: rgba(62,31,0,0.15); color: #3E1F00; }
+.roast-dark .roast-temp { background: rgba(212,168,83,0.2); color: var(--gold-light); }
+
+.roast-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.roast-light .roast-desc { color: #8B6355; }
+.roast-medium .roast-desc { color: #5C3D2E; }
+.roast-dark .roast-desc { color: rgba(245,230,211,0.8); }
+
+.roast-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.roast-tag {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+
+.roast-light .roast-tag { background: rgba(107,58,42,0.1); color: #6B3A2A; border: 1px solid rgba(107,58,42,0.2); }
+.roast-medium .roast-tag { background: rgba(62,31,0,0.12); color: #3E1F00; border: 1px solid rgba(62,31,0,0.2); }
+.roast-dark .roast-tag { background: rgba(212,168,83,0.15); color: var(--gold-light); border: 1px solid rgba(212,168,83,0.3); }
+
+.origins-title {
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--brown-dark);
+  margin-bottom: 32px;
+  font-family: 'Playfair Display', serif;
+}
+
+.origins-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.origin-card {
+  background: var(--cream-light);
+  border: 1px solid rgba(200,149,108,0.25);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.origin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+
+.origin-flag { font-size: 2.5rem; margin-bottom: 8px; display: block; }
+.origin-country { font-weight: 700; color: var(--brown-dark); font-size: 0.95rem; margin-bottom: 4px; }
+.origin-region { font-size: 0.8rem; color: var(--text-light); margin-bottom: 8px; }
+.origin-notes { font-size: 0.78rem; color: var(--text-mid); font-style: italic; }
+
+/* ===== BREWING PARAMS ===== */
+#brewing {
+  background: var(--cream-light);
+}
+
+.brewing-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.brewing-tab {
+  padding: 10px 24px;
+  border: 2px solid rgba(107,58,42,0.25);
+  border-radius: 50px;
+  background: var(--white);
+  color: var(--text-mid);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+.brewing-tab:hover {
+  border-color: var(--brown-mid);
+  color: var(--brown-dark);
+}
+
+.brewing-tab.active {
+  background: var(--brown-dark);
+  border-color: var(--brown-dark);
+  color: var(--cream);
+}
+
+.brewing-panels { max-width: 900px; margin: 0 auto; }
+
+.brewing-panel {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+.brewing-panel.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.params-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.param-item {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1px solid rgba(200,149,108,0.2);
+  transition: var(--transition);
+}
+
+.param-item:hover { box-shadow: var(--shadow); }
+
+.param-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.param-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.param-name { font-weight: 700; color: var(--brown-dark); font-size: 0.95rem; }
+.param-value { font-size: 1.4rem; font-weight: 700; color: var(--gold); font-family: 'Playfair Display', serif; }
+
+.param-bar-wrap {
+  height: 8px;
+  background: rgba(200,149,108,0.2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 12px 0 8px;
+}
+
+.param-bar {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--brown-light), var(--gold));
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
+.param-bar.animated { width: var(--target-width); }
+
+.param-desc { font-size: 0.82rem; color: var(--text-light); }
+
+/* ===== BUYING GUIDE ===== */
+#buying {
+  background: var(--white);
+}
+
+.comparison-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 1100px;
+  margin: 0 auto 48px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  min-width: 700px;
+}
+
+thead {
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+  color: var(--white);
+}
+
+thead th {
+  padding: 18px 16px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+thead th:first-child { border-radius: var(--radius) 0 0 0; }
+thead th:last-child { border-radius: 0 var(--radius) 0 0; }
+
+tbody tr {
+  border-bottom: 1px solid rgba(200,149,108,0.15);
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover { background: rgba(212,168,83,0.06); }
+tbody tr:last-child { border-bottom: none; }
+
+tbody td {
+  padding: 16px;
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  vertical-align: top;
+}
+
+tbody td:first-child {
+  font-weight: 700;
+  color: var(--brown-dark);
+  font-size: 0.95rem;
+}
+
+.star-rating { color: var(--gold); letter-spacing: 2px; }
+.tag-good { background: rgba(76,175,80,0.1); color: #2E7D32; border: 1px solid rgba(76,175,80,0.25); padding: 2px 8px; border-radius: 10px; font-size: 0.78rem; }
+.tag-bad { background: rgba(244,67,54,0.08); color: #C62828; border: 1px solid rgba(244,67,54,0.2); padding: 2px 8px; border-radius: 10px; font-size: 0.78rem; }
+
+.budget-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.budget-card {
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.budget-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.budget-entry { background: var(--cream-light); border-color: rgba(200,149,108,0.3); }
+.budget-mid { background: linear-gradient(135deg, #FFF8F0, #FFF0E0); border-color: var(--gold); }
+.budget-premium { background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid)); border-color: var(--gold); color: var(--cream); }
+
+.budget-icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+.budget-range { font-size: 1.8rem; font-weight: 700; font-family: 'Playfair Display', serif; margin-bottom: 8px; }
+.budget-entry .budget-range { color: var(--brown-mid); }
+.budget-mid .budget-range { color: var(--brown-dark); }
+.budget-premium .budget-range { color: var(--gold); }
+
+.budget-label { font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 16px; }
+.budget-entry .budget-label { color: var(--text-light); }
+.budget-mid .budget-label { color: var(--text-mid); }
+.budget-premium .budget-label { color: rgba(245,230,211,0.7); }
+
+.budget-recommend { font-size: 0.88rem; line-height: 1.6; }
+.budget-entry .budget-recommend { color: var(--text-mid); }
+.budget-mid .budget-recommend { color: var(--text-mid); }
+.budget-premium .budget-recommend { color: rgba(245,230,211,0.8); }
+
+/* ===== MAINTENANCE ===== */
+#maintenance {
+  background: var(--cream-light);
+}
+
+.maintenance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.maint-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid rgba(200,149,108,0.15);
+  transition: var(--transition);
+  display: flex;
+  gap: 20px;
+}
+
+.maint-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+
+.maint-icon-wrap {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.maint-card:hover .maint-icon-wrap {
+  background: var(--gold);
+  color: var(--brown-dark);
+}
+
+.maint-content { flex: 1; }
+
+.maint-freq {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.freq-daily { background: rgba(33,150,243,0.1); color: #1565C0; }
+.freq-weekly { background: rgba(76,175,80,0.1); color: #2E7D32; }
+.freq-monthly { background: rgba(255,152,0,0.1); color: #E65100; }
+.freq-quarterly { background: rgba(156,39,176,0.1); color: #6A1B9A; }
+
+.maint-title { font-weight: 700; color: var(--brown-dark); margin-bottom: 8px; font-size: 1rem; }
+.maint-desc { font-size: 0.87rem; color: var(--text-light); line-height: 1.6; }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--brown-dark);
+  color: rgba(245,230,211,0.7);
+  padding: 48px 24px 32px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.footer-tagline {
+  font-size: 0.9rem;
+  margin-bottom: 32px;
+  color: rgba(245,230,211,0.5);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: center;
+  margin-bottom: 32px;
+  list-style: none;
+}
+
+.footer-links a {
+  color: rgba(245,230,211,0.6);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-divider {
+  height: 1px;
+  background: rgba(245,230,211,0.1);
+  margin: 0 0 24px;
+}
+
+.footer-copy { font-size: 0.82rem; color: rgba(245,230,211,0.3); }
+
+/* ===== SCROLL TO TOP ===== */
+#scrollTop {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 48px;
+  height: 48px;
+  background: var(--brown-dark);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+  z-index: 999;
+  font-size: 1rem;
+}
+
+#scrollTop.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#scrollTop:hover {
+  background: var(--gold);
+  color: var(--brown-dark);
+  transform: translateY(-4px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(62,31,0,0.98);
+    flex-direction: column;
+    padding: 20px;
+    gap: 4px;
+    transform: translateY(-120%);
+    transition: transform 0.3s ease;
+  }
+
+  .nav-links.open { transform: translateY(0); }
+  .hamburger { display: flex; }
+
+  .timeline::before { left: 24px; }
+  .timeline-item,
+  .timeline-item:nth-child(even) {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: 80px;
+  }
+  .timeline-dot { left: 24px; }
+
+  .roast-grid { grid-template-columns: 1fr; }
+  .budget-cards { grid-template-columns: 1fr; }
+  .params-grid { grid-template-columns: 1fr; }
+
+  section { padding: 64px 20px; }
+
+  .hero-machine-svg { width: 160px; height: 200px; }
+}
+
+@media (max-width: 480px) {
+  .types-grid { grid-template-columns: 1fr; }
+  .type-pros-cons { grid-template-columns: 1fr; }
+  .origins-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-logo">
+      <i class="fas fa-mug-hot"></i>
+      咖啡机百科
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#history">历史</a></li>
+      <li><a href="#types">类型</a></li>
+      <li><a href="#howItWorks">原理</a></li>
+      <li><a href="#beans">咖啡豆</a></li>
+      <li><a href="#brewing">冲泡参数</a></li>
+      <li><a href="#buying">选购指南</a></li>
+      <li><a href="#maintenance">保养技巧</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-star"></i>
+      探索咖啡的艺术与科学
+    </div>
+
+    <!-- CSS/SVG Coffee Machine Illustration -->
+    <div class="hero-illustration">
+      <svg class="hero-machine-svg" viewBox="0 0 220 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Steam wisps -->
+        <g class="steam-path">
+          <path d="M90 45 Q85 35 90 25 Q95 15 90 5" stroke="#D4A853" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+        </g>
+        <g class="steam-path">
+          <path d="M110 42 Q105 32 110 22 Q115 12 110 2" stroke="#D4A853" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+        </g>
+        <g class="steam-path">
+          <path d="M130 45 Q125 35 130 25 Q135 15 130 5" stroke="#D4A853" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+        </g>
+
+        <!-- Machine body -->
+        <rect x="30" y="55" width="160" height="140" rx="18" fill="#5C2E10"/>
+        <rect x="30" y="55" width="160" height="140" rx="18" fill="url(#bodyGrad)"/>
+
+        <!-- Front panel -->
+        <rect x="45" y="75" width="130" height="100" rx="10" fill="#3E1F00"/>
+
+        <!-- Display screen -->
+        <rect x="58" y="88" width="70" height="38" rx="6" fill="#1A0A00"/>
+        <rect x="60" y="90" width="66" height="34" rx="5" fill="#0D1B0A"/>
+        <!-- Screen content -->
+        <text x="93" y="103" font-size="7" fill="#4CAF50" text-anchor="middle" font-family="monospace">READY</text>
+        <text x="93" y="115" font-size="9" fill="#D4A853" text-anchor="middle" font-family="monospace">93°C</text>
+
+        <!-- Buttons -->
+        <circle cx="150" cy="95" r="10" fill="#6B3A2A"/>
+        <circle cx="150" cy="95" r="8" fill="#8B4513"/>
+        <circle cx="150" cy="95" r="4" fill="#D4A853"/>
+
+        <circle cx="150" cy="118" r="8" fill="#6B3A2A"/>
+        <circle cx="150" cy="118" r="6" fill="#8B4513"/>
+        <circle cx="150" cy="118" r="3" fill="#C8956C"/>
+
+        <circle cx="150" cy="138" r="8" fill="#6B3A2A"/>
+        <circle cx="150" cy="138" r="6" fill="#8B4513"/>
+        <circle cx="150" cy="138" r="3" fill="#C8956C"/>
+
+        <!-- Group handle -->
+        <rect x="45" y="155" width="85" height="14" rx="7" fill="#4A1E08"/>
+        <rect x="45" y="155" width="85" height="14" rx="7" fill="url(#handleGrad)"/>
+
+        <!-- Portafilter -->
+        <rect x="68" y="169" width="42" height="8" rx="3" fill="#3E1F00"/>
+        <path d="M72 177 Q90 185 108 177" stroke="#3E1F00" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+        <!-- Drip tray -->
+        <rect x="35" y="185" width="150" height="10" rx="4" fill="#4A1E08"/>
+        <rect x="50" y="192" width="120" height="6" rx="3" fill="#2C1208"/>
+
+        <!-- Coffee cup -->
+        <path d="M78 208 L82 230 L118 230 L122 208 Z" fill="#F5E6D3" stroke="#C8956C" stroke-width="1.5"/>
+        <path d="M82 215 Q100 213 118 215" stroke="rgba(107,58,42,0.3)" stroke-width="1" fill="none"/>
+        <!-- Coffee in cup -->
+        <ellipse cx="100" cy="212" rx="18" ry="4" fill="#6B3A2A" opacity="0.7"/>
+
+        <!-- Cup handle -->
+        <path d="M122 212 Q132 212 132 220 Q132 228 122 228" stroke="#C8956C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Drip drop -->
+        <ellipse cx="100" cy="203" rx="2.5" ry="3.5" fill="#6B3A2A" class="drip-drop"/>
+
+        <!-- Side decoration -->
+        <rect x="170" y="85" width="8" height="60" rx="4" fill="#4A1E08"/>
+        <circle cx="174" cy="115" r="5" fill="#D4A853" opacity="0.6"/>
+
+        <!-- Logo area on machine -->
+        <text x="95" y="153" font-size="8" fill="#C8956C" text-anchor="middle" font-family="serif" font-style="italic">CAFÉ</text>
+
+        <defs>
+          <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8B4513" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#3E1F00" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="handleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#8B4513" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#3E1F00" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">咖啡机的<span>艺术</span><br>与科学</h1>
+    <p class="hero-subtitle">从历史起源到冲泡技艺，深入探索每一杯完美咖啡背后的故事与知识</p>
+
+    <div class="hero-cta">
+      <a href="#history" class="btn-primary">
+        <i class="fas fa-book-open"></i>
+        开始探索
+      </a>
+      <a href="#types" class="btn-outline">
+        <i class="fas fa-list-ul"></i>
+        查看咖啡机类型
+      </a>
+    </div>
+  </div>
+
+  <a href="#history" class="hero-scroll">
+    <span>向下滚动</span>
+    <i class="fas fa-chevron-down"></i>
+  </a>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Coffee Machine History</span>
+      <h2 class="section-title">咖啡机的历史</h2>
+      <p class="section-subtitle">从19世纪的简单装置到现代精密仪器，两百年间咖啡机的演变历程</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item fade-in-right">
+        <div class="timeline-dot"><i class="fas fa-flask"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">1818</div>
+          <div class="timeline-title">世界第一台咖啡机诞生</div>
+          <p class="timeline-desc">法国人劳伦特（Laurens）发明了第一台使用蒸汽压力的咖啡冲泡装置，标志着现代咖啡机历史的开端。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-dot"><i class="fas fa-cog"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">1884</div>
+          <div class="timeline-title">Angelo Moriondo的专利</div>
+          <p class="timeline-desc">意大利都灵人安杰洛·莫里昂多取得了大型蒸汽咖啡设备的专利，能够批量制作咖啡，被视为意式浓缩咖啡机的前身。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in-right">
+        <div class="timeline-dot"><i class="fas fa-industry"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">1901</div>
+          <div class="timeline-title">Bezzera的改良专利</div>
+          <p class="timeline-desc">路易吉·贝泽拉（Luigi Bezzera）改良了莫里昂多的设计，发明了单杯份量冲泡系统，大大提高了咖啡制作速度。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-dot"><i class="fas fa-store"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">1905</div>
+          <div class="timeline-title">商业化意式咖啡机</div>
+          <p class="timeline-desc">德西德里奥·帕沃尼（Desiderio Pavoni）购买了贝泽拉的专利并量产，第一台商业化意式浓缩咖啡机开始进入咖啡馆。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in-right">
+        <div class="timeline-dot"><i class="fas fa-bolt"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">1938</div>
+          <div class="timeline-title">摩卡壶专利</div>
+          <p class="timeline-desc">阿方索·比亚雷提（Alfonso Bialetti）的摩卡壶设计在全球范围内获得成功，让意式浓缩咖啡走进普通家庭。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-dot"><i class="fas fa-tachometer-alt"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">1948</div>
+          <div class="timeline-title">手动杠杆式咖啡机</div>
+          <p class="timeline-desc">阿奇尔·加吉亚（Achille Gaggia）发明了手动杠杆活塞式咖啡机，首次实现9巴以上的萃取压力，产生了标志性的油脂（Crema）。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in-right">
+        <div class="timeline-dot"><i class="fas fa-filter"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">1954</div>
+          <div class="timeline-title">自动滴滤咖啡机</div>
+          <p class="timeline-desc">第一台电动自动滴滤咖啡机在德国问世，让家庭制作咖啡变得简单方便，开创了全新的咖啡文化。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-dot"><i class="fas fa-pump-medical"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">1961</div>
+          <div class="timeline-title">电子泵驱动咖啡机</div>
+          <p class="timeline-desc">FAEMA E61开创性地使用电动泵代替手动杠杆，实现恒定9巴压力萃取，奠定了现代意式浓缩咖啡机的基础架构。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in-right">
+        <div class="timeline-dot"><i class="fas fa-capsules"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">1986</div>
+          <div class="timeline-title">Nespresso胶囊系统</div>
+          <p class="timeline-desc">雀巢公司推出革命性的Nespresso胶囊系统，将意式浓缩咖啡的制作简化到极致，引发了全球胶囊咖啡热潮。</p>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-in-left">
+        <div class="timeline-dot"><i class="fas fa-microchip"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-year">2010s</div>
+          <div class="timeline-title">智能咖啡机时代</div>
+          <p class="timeline-desc">物联网技术融入咖啡机，用户可通过手机APP控制温度、压力、萃取时间等参数，精品咖啡文化在全球兴起。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TYPES -->
+<section id="types">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Coffee Machine Types</span>
+      <h2 class="section-title">咖啡机类型</h2>
+      <p class="section-subtitle">六种主流咖啡机类型，各具特色，适合不同的场景与需求</p>
+    </div>
+
+    <div class="types-grid">
+      <div class="type-card fade-in">
+        <div class="type-card-header">
+          <span class="type-emoji">☕</span>
+          <div class="type-name">意式浓缩咖啡机</div>
+          <span class="type-name-en">Espresso Machine</span>
+        </div>
+        <div class="type-card-body">
+          <p class="type-desc">通过9巴以上高压将热水强制通过细研磨咖啡粉，在20-30秒内萃取出浓郁、带有金黄色油脂（Crema）的意式浓缩咖啡。是制作拿铁、卡布奇诺等奶咖的基础。</p>
+          <div class="type-pros-cons">
+            <div class="pros">
+              <div class="pros-cons-title"><i class="fas fa-plus-circle"></i> 优点</div>
+              <ul class="pros-cons-list">
+                <li>咖啡品质最高</li>
+                <li>可制作多种饮品</li>
+                <li>有蒸汽奶泡功能</li>
+                <li>专业级别体验</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="pros-cons-title"><i class="fas fa-minus-circle"></i> 缺点</div>
+              <ul class="pros-cons-list">
+                <li>价格较高</li>
+                <li>需要学习技术</li>
+                <li>清洁维护复杂</li>
+                <li>占用空间较大</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card fade-in">
+        <div class="type-card-header">
+          <span class="type-emoji">🫗</span>
+          <div class="type-name">滴滤咖啡机</div>
+          <span class="type-name-en">Drip Coffee Maker</span>
+        </div>
+        <div class="type-card-body">
+          <p class="type-desc">将热水缓慢均匀地滴入咖啡粉中，通过重力过滤萃取。操作简单，适合日常大量制作，是办公室和家庭最常见的咖啡机类型。</p>
+          <div class="type-pros-cons">
+            <div class="pros">
+              <div class="pros-cons-title"><i class="fas fa-plus-circle"></i> 优点</div>
+              <ul class="pros-cons-list">
+                <li>操作极简单</li>
+                <li>价格亲民</li>
+                <li>可批量制作</li>
+                <li>维护方便</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="pros-cons-title"><i class="fas fa-minus-circle"></i> 缺点</div>
+              <ul class="pros-cons-list">
+                <li>咖啡浓度较低</li>
+                <li>无法制作奶咖</li>
+                <li>保温效果一般</li>
+                <li>萃取控制有限</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card fade-in">
+        <div class="type-card-header">
+          <span class="type-emoji">💊</span>
+          <div class="type-name">胶囊咖啡机</div>
+          <span class="type-name-en">Capsule / Pod Machine</span>
+        </div>
+        <div class="type-card-body">
+          <p class="type-desc">使用预装好的密封咖啡胶囊，按一个按钮即可制作出一杯咖啡。胶囊系统将研磨、填压等步骤全部省略，极大降低了制作门槛。</p>
+          <div class="type-pros-cons">
+            <div class="pros">
+              <div class="pros-cons-title"><i class="fas fa-plus-circle"></i> 优点</div>
+              <ul class="pros-cons-list">
+                <li>操作极方便</li>
+                <li>口味一致稳定</li>
+                <li>清洁简单</li>
+                <li>品种选择丰富</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="pros-cons-title"><i class="fas fa-minus-circle"></i> 缺点</div>
+              <ul class="pros-cons-list">
+                <li>胶囊成本高</li>
+                <li>产生塑料垃圾</li>
+                <li>咖啡新鲜度差</li>
+                <li>定制空间有限</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card fade-in">
+        <div class="type-card-header">
+          <span class="type-emoji">🫖</span>
+          <div class="type-name">法压壶</div>
+          <span class="type-name-en">French Press</span>
+        </div>
+        <div class="type-card-body">
+          <p class="type-desc">将粗研磨咖啡粉与热水浸泡4分钟后，按下金属活塞过滤咖啡渣。无需电力，能最大程度保留咖啡油脂，呈现醇厚饱满的风味。</p>
+          <div class="type-pros-cons">
+            <div class="pros">
+              <div class="pros-cons-title"><i class="fas fa-plus-circle"></i> 优点</div>
+              <ul class="pros-cons-list">
+                <li>价格最低廉</li>
+                <li>无需电力</li>
+                <li>风味保留最好</li>
+                <li>便携旅行适用</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="pros-cons-title"><i class="fas fa-minus-circle"></i> 缺点</div>
+              <ul class="pros-cons-list">
+                <li>有咖啡细粉残留</li>
+                <li>萃取时间固定</li>
+                <li>清洗较麻烦</li>
+                <li>只能做黑咖啡</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card fade-in">
+        <div class="type-card-header">
+          <span class="type-emoji">🔺</span>
+          <div class="type-name">摩卡壶</div>
+          <span class="type-name-en">Moka Pot</span>
+        </div>
+        <div class="type-card-body">
+          <p class="type-desc">利用下壶加热产生的蒸汽压力（约1-2巴），将热水向上压过咖啡粉完成萃取。起源于意大利，是家用最接近意式浓缩口感的非电动设备。</p>
+          <div class="type-pros-cons">
+            <div class="pros">
+              <div class="pros-cons-title"><i class="fas fa-plus-circle"></i> 优点</div>
+              <ul class="pros-cons-list">
+                <li>浓度接近Espresso</li>
+                <li>价格低廉耐用</li>
+                <li>不需要电力</li>
+                <li>经典意大利风情</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="pros-cons-title"><i class="fas fa-minus-circle"></i> 缺点</div>
+              <ul class="pros-cons-list">
+                <li>需要明火或电磁炉</li>
+                <li>无Crema油脂层</li>
+                <li>容易过度萃取</li>
+                <li>容量通常较小</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="type-card fade-in">
+        <div class="type-card-header">
+          <span class="type-emoji">🧪</span>
+          <div class="type-name">虹吸咖啡壶</div>
+          <span class="type-name-en">Siphon / Vacuum Pot</span>
+        </div>
+        <div class="type-card-body">
+          <p class="type-desc">利用真空原理，加热下壶产生气压将水推至上壶与咖啡粉接触，移开热源后冷却收缩，咖啡液通过滤布回流至下壶。具有极高观赏价值。</p>
+          <div class="type-pros-cons">
+            <div class="pros">
+              <div class="pros-cons-title"><i class="fas fa-plus-circle"></i> 优点</div>
+              <ul class="pros-cons-list">
+                <li>观赏性极高</li>
+                <li>咖啡清澈纯净</li>
+                <li>温度控制精准</li>
+                <li>咖啡师展示首选</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <div class="pros-cons-title"><i class="fas fa-minus-circle"></i> 缺点</div>
+              <ul class="pros-cons-list">
+                <li>操作技术复杂</li>
+                <li>耗时较长</li>
+                <li>清洁繁琐</li>
+                <li>玻璃材质易碎</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="howItWorks">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label" style="color: var(--gold-light);">How It Works</span>
+      <h2 class="section-title">意式浓缩咖啡机工作原理</h2>
+      <p class="section-subtitle" style="color:rgba(245,230,211,0.65)">从注水到出杯，探索每一步精密的物理与化学过程</p>
+    </div>
+
+    <div class="steps-container">
+      <div class="step-item fade-in">
+        <div class="step-number-wrap">
+          <div class="step-number">01</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-icon">💧</span>
+          <h3 class="step-title">水源加热与预热</h3>
+          <p class="step-desc">水箱中的水进入锅炉（Boiler）或热交换器（Heat Exchanger）加热至90–96°C。同时机器预热组头（Group Head），确保整个萃取路径温度均一稳定。</p>
+          <div class="step-detail">专业级咖啡机通常使用PID温控系统，精度可达±0.1°C，温度稳定性直接影响萃取的一致性。</div>
+        </div>
+      </div>
+
+      <div class="step-item fade-in">
+        <div class="step-number-wrap">
+          <div class="step-number">02</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-icon">⚙️</span>
+          <h3 class="step-title">咖啡粉研磨与填压</h3>
+          <p class="step-desc">将新鲜烘焙的咖啡豆研磨至极细（类似细沙），每份双份约18-20克。粉末填入手柄（Portafilter）的滤篮后，用填压器以约15-20kg的力均匀压实，形成"咖啡饼"。</p>
+          <div class="step-detail">研磨粗细和填压力度是影响流速的关键变量。理想流速为每秒约1ml，萃取时间25-30秒。</div>
+        </div>
+      </div>
+
+      <div class="step-item fade-in">
+        <div class="step-number-wrap">
+          <div class="step-number">03</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-icon">🔧</span>
+          <h3 class="step-title">安装手柄与预浸润</h3>
+          <p class="step-desc">将手柄锁入组头，启动萃取。现代高端咖啡机会先进行2-5秒的"预浸润"（Pre-infusion）：以低压（约2-3巴）让水缓慢润湿咖啡粉，使其均匀膨胀。</p>
+          <div class="step-detail">预浸润能有效减少咖啡粉中的干燥通道，使热水均匀通过整块咖啡饼，避免局部过度萃取。</div>
+        </div>
+      </div>
+
+      <div class="step-item fade-in">
+        <div class="step-number-wrap">
+          <div class="step-number">04</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-icon">💨</span>
+          <h3 class="step-title">高压萃取 — 核心过程</h3>
+          <p class="step-desc">电动泵（通常为振动泵或旋转泵）将水压升至标准的9巴（bar）。高压热水强制通过紧实的咖啡粉，在25-30秒内溶解并乳化咖啡中的可溶性物质、油脂和胶体。</p>
+          <div class="step-detail">9巴约等于海面大气压的9倍，正是这个压力使意式浓缩咖啡的Crema油脂层得以形成——二氧化碳气泡被乳化在咖啡油脂中。</div>
+        </div>
+      </div>
+
+      <div class="step-item fade-in">
+        <div class="step-number-wrap">
+          <div class="step-number">05</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <span class="step-icon">✨</span>
+          <h3 class="step-title">Crema形成与出杯</h3>
+          <p class="step-desc">萃取液从滤篮底部流出，先是深棕色的初萃（带有浓郁苦味的生物碱），随后是金黄色的核心精华，最后是浅色的尾段。标准双份Espresso约40ml。</p>
+          <div class="step-detail">顶部那层厚1-2mm的红棕色泡沫就是Crema，由咖啡油脂、蛋白质和CO₂气泡共同构成，是新鲜、高质量意式浓缩的重要标志。</div>
+        </div>
+      </div>
+
+      <div class="step-item fade-in">
+        <div class="step-number-wrap">
+          <div class="step-number">06</div>
+        </div>
+        <div class="step-content">
+          <span class="step-icon">🫧</span>
+          <h3 class="step-title">蒸汽打奶泡（可选）</h3>
+          <p class="step-desc">切换到蒸汽模式，锅炉温度升至125°C以上产生高温蒸汽。将蒸汽棒插入冷牛奶中，同时引入空气使牛奶体积膨胀并加热至65°C左右，形成细腻绵密的奶泡（Microfoam）。</p>
+          <div class="step-detail">好的奶泡打发技术使奶泡细腻如丝绸，牛奶甜感充分激发，是制作拉花艺术（Latte Art）的前提。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEANS -->
+<section id="beans">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Coffee Beans</span>
+      <h2 class="section-title">咖啡豆知识</h2>
+      <p class="section-subtitle">从烘焙程度到产地风土，了解影响咖啡风味的核心要素</p>
+    </div>
+
+    <div class="roast-grid">
+      <div class="roast-card roast-light fade-in">
+        <span class="roast-bean">🟡</span>
+        <div class="roast-name">浅焙</div>
+        <span class="roast-temp">185–205°C</span>
+        <p class="roast-desc">保留咖啡豆最多的原产地风味，酸度高，带有花香、果香、茶感。咖啡因含量相对较高，豆表无油脂。</p>
+        <div class="roast-tags">
+          <span class="roast-tag">花香</span>
+          <span class="roast-tag">果酸</span>
+          <span class="roast-tag">清爽</span>
+          <span class="roast-tag">茶感</span>
+        </div>
+      </div>
+
+      <div class="roast-card roast-medium fade-in">
+        <span class="roast-bean">🟤</span>
+        <div class="roast-name">中焙</div>
+        <span class="roast-temp">210–220°C</span>
+        <p class="roast-desc">酸苦平衡，焦糖化反应充分，展现坚果、巧克力、焦糖风味。是最受大众欢迎的烘焙程度，适合多种冲泡方式。</p>
+        <div class="roast-tags">
+          <span class="roast-tag">焦糖</span>
+          <span class="roast-tag">坚果</span>
+          <span class="roast-tag">巧克力</span>
+          <span class="roast-tag">均衡</span>
+        </div>
+      </div>
+
+      <div class="roast-card roast-dark fade-in">
+        <span class="roast-bean">⚫</span>
+        <div class="roast-name">深焙</div>
+        <span class="roast-temp">225–240°C</span>
+        <p class="roast-desc">苦味突出，豆表有明显油脂，原产地风味几乎消失，呈现烟熏、焦苦、黑巧克力特征。咖啡因含量相对较低。</p>
+        <div class="roast-tags">
+          <span class="roast-tag">烟熏</span>
+          <span class="roast-tag">苦甜</span>
+          <span class="roast-tag">醇厚</span>
+          <span class="roast-tag">低酸</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="origins-title fade-in">主要咖啡产地</h3>
+    <div class="origins-grid">
+      <div class="origin-card fade-in">
+        <span class="origin-flag">🇪🇹</span>
+        <div class="origin-country">埃塞俄比亚</div>
+        <div class="origin-region">耶加雪菲 · 西达摩</div>
+        <div class="origin-notes">花香浓郁，蓝莓果香，柑橘酸，茉莉花气息</div>
+      </div>
+      <div class="origin-card fade-in">
+        <span class="origin-flag">🇨🇴</span>
+        <div class="origin-country">哥伦比亚</div>
+        <div class="origin-region">安蒂奥基亚 · 惠拉</div>
+        <div class="origin-notes">红苹果，焦糖，坚果，柔和酸度，均衡醇厚</div>
+      </div>
+      <div class="origin-card fade-in">
+        <span class="origin-flag">🇧🇷</span>
+        <div class="origin-country">巴西</div>
+        <div class="origin-region">米纳斯吉拉斯 · 圣保罗</div>
+        <div class="origin-notes">坚果巧克力，低酸，醇厚，奶油感，甜感明显</div>
+      </div>
+      <div class="origin-card fade-in">
+        <span class="origin-flag">🇬🇹</span>
+        <div class="origin-country">危地马拉</div>
+        <div class="origin-region">安提瓜 · 韦韦特南戈</div>
+        <div class="origin-notes">黑巧克力，香料感，烟熏，中等酸度，复杂层次</div>
+      </div>
+      <div class="origin-card fade-in">
+        <span class="origin-flag">🇰🇪</span>
+        <div class="origin-country">肯尼亚</div>
+        <div class="origin-region">涅里 · 基里尼亚加</div>
+        <div class="origin-notes">黑醋栗，番茄汁，莓果，酒感，浓郁高酸</div>
+      </div>
+      <div class="origin-card fade-in">
+        <span class="origin-flag">🇯🇲</span>
+        <div class="origin-country">牙买加</div>
+        <div class="origin-region">蓝山山脉</div>
+        <div class="origin-notes">柔和甜润，均衡无杂味，淡淡花香，世界顶级</div>
+      </div>
+      <div class="origin-card fade-in">
+        <span class="origin-flag">🇾🇪</span>
+        <div class="origin-country">也门</div>
+        <div class="origin-region">摩卡港 · 萨纳尼</div>
+        <div class="origin-notes">葡萄干，野性发酵味，黑巧克力，独特风土</div>
+      </div>
+      <div class="origin-card fade-in">
+        <span class="origin-flag">🇨🇳</span>
+        <div class="origin-country">中国云南</div>
+        <div class="origin-region">保山 · 普洱 · 德宏</div>
+        <div class="origin-notes">果糖甜感，坚果，低酸，醇厚，新兴精品产区</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREWING PARAMS -->
+<section id="brewing">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Brewing Parameters</span>
+      <h2 class="section-title">冲泡参数指南</h2>
+      <p class="section-subtitle">不同冲泡方式的关键参数对比，掌握数据，冲出完美咖啡</p>
+    </div>
+
+    <div class="brewing-tabs fade-in">
+      <button class="brewing-tab active" onclick="switchBrewing('espresso')">意式浓缩</button>
+      <button class="brewing-tab" onclick="switchBrewing('drip')">滴滤咖啡</button>
+      <button class="brewing-tab" onclick="switchBrewing('frenchpress')">法压壶</button>
+      <button class="brewing-tab" onclick="switchBrewing('moka')">摩卡壶</button>
+      <button class="brewing-tab" onclick="switchBrewing('siphon')">虹吸壶</button>
+    </div>
+
+    <div class="brewing-panels">
+      <div class="brewing-panel active" id="panel-espresso">
+        <div class="params-grid">
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-thermometer-half"></i></div>
+              <div>
+                <div class="param-name">水温</div>
+                <div class="param-value">90–96°C</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 88%"></div></div>
+            <div class="param-desc">高于96°C会过度萃取产生苦涩，低于88°C则萃取不足酸味明显。最佳区间92-94°C。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-compress-arrows-alt"></i></div>
+              <div>
+                <div class="param-name">萃取压力</div>
+                <div class="param-value">9 bar</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 90%"></div></div>
+            <div class="param-desc">标准9巴是SCA行业规范。精品咖啡趋势倾向6-7巴以突出风味层次。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-cog"></i></div>
+              <div>
+                <div class="param-name">研磨粗细</div>
+                <div class="param-value">极细</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 15%"></div></div>
+            <div class="param-desc">类似精细食盐颗粒，200–400微米。研磨过细导致堵塞，过粗则流速过快。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="param-name">萃取时间</div>
+                <div class="param-value">25–30秒</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 30%"></div></div>
+            <div class="param-desc">标准双份40ml在25-30秒内完成萃取。时间过短为欠萃取，过长为过萃取。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brewing-panel" id="panel-drip">
+        <div class="params-grid">
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-thermometer-half"></i></div>
+              <div>
+                <div class="param-name">水温</div>
+                <div class="param-value">90–96°C</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 88%"></div></div>
+            <div class="param-desc">与意式浓缩相近，建议刚烧开的水稍微冷却后使用（约30秒）。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-balance-scale"></i></div>
+              <div>
+                <div class="param-name">咖啡粉水比</div>
+                <div class="param-value">1:15 ~ 1:17</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 55%"></div></div>
+            <div class="param-desc">每10克咖啡粉配150-170ml水。喜浓稠可调至1:13，喜清淡可调至1:18。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-cog"></i></div>
+              <div>
+                <div class="param-name">研磨粗细</div>
+                <div class="param-value">中细研磨</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 40%"></div></div>
+            <div class="param-desc">类似粗砂糖颗粒，600–800微米。使用高品质锥刀磨豆机效果最佳。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="param-name">总萃取时间</div>
+                <div class="param-value">3–4 分钟</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 40%"></div></div>
+            <div class="param-desc">包含30秒闷蒸（Bloom）时间，让咖啡粉排气后再正式注水萃取。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brewing-panel" id="panel-frenchpress">
+        <div class="params-grid">
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-thermometer-half"></i></div>
+              <div>
+                <div class="param-name">水温</div>
+                <div class="param-value">93–96°C</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 90%"></div></div>
+            <div class="param-desc">法压壶浸泡萃取，略高水温有助于充分溶解油脂，带来更醇厚的口感。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-balance-scale"></i></div>
+              <div>
+                <div class="param-name">咖啡粉水比</div>
+                <div class="param-value">1:12 ~ 1:15</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 60%"></div></div>
+            <div class="param-desc">法压壶浓度通常高于滴滤，建议比例稍浓，以弥补金属滤网的不完全过滤。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-cog"></i></div>
+              <div>
+                <div class="param-name">研磨粗细</div>
+                <div class="param-value">粗研磨</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 75%"></div></div>
+            <div class="param-desc">类似粗盐颗粒，800–1000微米。粗研磨能减少细粉通过金属滤网进入杯中。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="param-name">浸泡时间</div>
+                <div class="param-value">4 分钟</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 45%"></div></div>
+            <div class="param-desc">标准4分钟浸泡后缓慢下压活塞。完成后立即倒出，避免继续萃取造成苦涩。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brewing-panel" id="panel-moka">
+        <div class="params-grid">
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-thermometer-half"></i></div>
+              <div>
+                <div class="param-name">水温（起始）</div>
+                <div class="param-value">预热水</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 70%"></div></div>
+            <div class="param-desc">建议下壶注入热水（非冷水）减少金属过热时间，避免咖啡在萃取前因高温而苦化。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-compress-arrows-alt"></i></div>
+              <div>
+                <div class="param-name">蒸汽压力</div>
+                <div class="param-value">1–2 bar</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 15%"></div></div>
+            <div class="param-desc">摩卡壶远低于意式浓缩机的9巴，因此无法产生Crema，但浓度仍比滴滤高数倍。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-cog"></i></div>
+              <div>
+                <div class="param-name">研磨粗细</div>
+                <div class="param-value">中细研磨</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 35%"></div></div>
+            <div class="param-desc">比意式浓缩稍粗，400–600微米。过细研磨会堵塞过滤器，导致压力过大有安全风险。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-fire"></i></div>
+              <div>
+                <div class="param-name">火力控制</div>
+                <div class="param-value">中小火</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 40%"></div></div>
+            <div class="param-desc">中小火缓慢加热约5-8分钟。听到"咕噜"声说明上壶开始接收咖啡液，此时可适当调小火。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brewing-panel" id="panel-siphon">
+        <div class="params-grid">
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-thermometer-half"></i></div>
+              <div>
+                <div class="param-name">水温</div>
+                <div class="param-value">85–92°C</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 78%"></div></div>
+            <div class="param-desc">虹吸壶水温相对较低，咖啡液清澈透亮，风味层次丰富，适合展示高品质单品咖啡。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-balance-scale"></i></div>
+              <div>
+                <div class="param-name">咖啡粉水比</div>
+                <div class="param-value">1:13 ~ 1:15</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 62%"></div></div>
+            <div class="param-desc">虹吸萃取效率高，建议使用标准到略淡的比例，以突出咖啡的细腻风味。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-cog"></i></div>
+              <div>
+                <div class="param-name">研磨粗细</div>
+                <div class="param-value">中研磨</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 55%"></div></div>
+            <div class="param-desc">类似砂糖颗粒，700–900微米。研磨均匀度对虹吸萃取尤为重要，建议使用手摇锥刀磨。</div>
+          </div>
+          <div class="param-item fade-in">
+            <div class="param-header">
+              <div class="param-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="param-name">萃取时间</div>
+                <div class="param-value">60–90 秒</div>
+              </div>
+            </div>
+            <div class="param-bar-wrap"><div class="param-bar" style="--target-width: 20%"></div></div>
+            <div class="param-desc">水上升至上壶后正式计时，搅拌均匀后萃取60-90秒，移开热源后等待咖啡液回流。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUYING GUIDE -->
+<section id="buying">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Buying Guide</span>
+      <h2 class="section-title">选购指南</h2>
+      <p class="section-subtitle">根据预算、使用场景和个人需求，找到最适合你的咖啡机</p>
+    </div>
+
+    <div class="comparison-table-wrap fade-in">
+      <table>
+        <thead>
+          <tr>
+            <th>类型</th>
+            <th>价格区间</th>
+            <th>操作难度</th>
+            <th>咖啡品质</th>
+            <th>最适合</th>
+            <th>不适合</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>意式浓缩咖啡机</td>
+            <td>¥1500–20000+</td>
+            <td><span class="star-rating">★★★★★</span></td>
+            <td><span class="star-rating">★★★★★</span></td>
+            <td><span class="tag-good">咖啡爱好者</span> <span class="tag-good">精品咖啡</span></td>
+            <td><span class="tag-bad">初学者</span> <span class="tag-bad">预算有限</span></td>
+          </tr>
+          <tr>
+            <td>胶囊咖啡机</td>
+            <td>¥400–2000</td>
+            <td><span class="star-rating">★☆☆☆☆</span></td>
+            <td><span class="star-rating">★★★☆☆</span></td>
+            <td><span class="tag-good">忙碌上班族</span> <span class="tag-good">追求便利</span></td>
+            <td><span class="tag-bad">环保主义者</span> <span class="tag-bad">自定义需求</span></td>
+          </tr>
+          <tr>
+            <td>滴滤咖啡机</td>
+            <td>¥100–1500</td>
+            <td><span class="star-rating">★★☆☆☆</span></td>
+            <td><span class="star-rating">★★★☆☆</span></td>
+            <td><span class="tag-good">办公室</span> <span class="tag-good">大量制作</span></td>
+            <td><span class="tag-bad">喜欢浓缩咖啡</span></td>
+          </tr>
+          <tr>
+            <td>法压壶</td>
+            <td>¥50–500</td>
+            <td><span class="star-rating">★★☆☆☆</span></td>
+            <td><span class="star-rating">★★★★☆</span></td>
+            <td><span class="tag-good">旅行露营</span> <span class="tag-good">预算有限</span></td>
+            <td><span class="tag-bad">不喜欢咖啡渣</span></td>
+          </tr>
+          <tr>
+            <td>摩卡壶</td>
+            <td>¥80–600</td>
+            <td><span class="star-rating">★★★☆☆</span></td>
+            <td><span class="star-rating">★★★★☆</span></td>
+            <td><span class="tag-good">意式风味爱好者</span> <span class="tag-good">性价比优先</span></td>
+            <td><span class="tag-bad">需要奶咖</span></td>
+          </tr>
+          <tr>
+            <td>虹吸咖啡壶</td>
+            <td>¥200–2000</td>
+            <td><span class="star-rating">★★★★☆</span></td>
+            <td><span class="star-rating">★★★★★</span></td>
+            <td><span class="tag-good">仪式感爱好者</span> <span class="tag-good">单品咖啡</span></td>
+            <td><span class="tag-bad">日常快速需求</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="origins-title fade-in" style="margin-top: 48px;">按预算选择</h3>
+
+    <div class="budget-cards">
+      <div class="budget-card budget-entry fade-in">
+        <span class="budget-icon">💰</span>
+        <div class="budget-range">¥ 50–500</div>
+        <div class="budget-label">入门级</div>
+        <p class="budget-recommend">推荐法压壶或摩卡壶入门。这个价位的产品已经足以制作出高品质的黑咖啡。胶囊机入门款也在此区间，适合追求便利的用户。</p>
+      </div>
+      <div class="budget-card budget-mid fade-in">
+        <span class="budget-icon">☕</span>
+        <div class="budget-range">¥ 500–3000</div>
+        <div class="budget-label">进阶级</div>
+        <p class="budget-recommend">可以考虑入门级半自动意式浓缩咖啡机（如德龙入门款），或高品质手冲器具套装。这个价位的意式机已经能出品不错的Espresso。</p>
+      </div>
+      <div class="budget-card budget-premium fade-in">
+        <span class="budget-icon">🏆</span>
+        <div class="budget-range">¥ 3000+</div>
+        <div class="budget-label">专业级</div>
+        <p class="budget-recommend">专业级半自动意式咖啡机（如Breville Barista、Rocket Espresso等），搭配高品质锥刀磨豆机，可以在家实现咖啡馆水平的咖啡品质。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAINTENANCE -->
+<section id="maintenance">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label">Maintenance Tips</span>
+      <h2 class="section-title">保养技巧</h2>
+      <p class="section-subtitle">正确的日常保养能延长咖啡机寿命，保证每一杯咖啡的品质</p>
+    </div>
+
+    <div class="maintenance-grid">
+      <div class="maint-card fade-in">
+        <div class="maint-icon-wrap"><i class="fas fa-tint"></i></div>
+        <div class="maint-content">
+          <span class="maint-freq freq-daily">每日</span>
+          <div class="maint-title">冲洗组头与手柄</div>
+          <p class="maint-desc">每次使用后立即用热水冲洗组头（Group Head）和手柄滤篮，去除残留咖啡粉油脂，防止细菌滋生和杂味污染。</p>
+        </div>
+      </div>
+
+      <div class="maint-card fade-in">
+        <div class="maint-icon-wrap"><i class="fas fa-soap"></i></div>
+        <div class="maint-content">
+          <span class="maint-freq freq-daily">每日</span>
+          <div class="maint-title">清洁蒸汽棒</div>
+          <p class="maint-desc">每次打完奶泡后立即用湿布擦拭蒸汽棒，并短暂开启蒸汽排出残留牛奶。干燥的牛奶污垢极难清除。</p>
+        </div>
+      </div>
+
+      <div class="maint-card fade-in">
+        <div class="maint-icon-wrap"><i class="fas fa-recycle"></i></div>
+        <div class="maint-content">
+          <span class="maint-freq freq-weekly">每周</span>
+          <div class="maint-title">逆冲洗（Back Flush）</div>
+          <p class="maint-desc">使用专用清洁粉（如Cafiza）配合盲碗进行逆冲洗，清除积累在组头内部的咖啡油脂，保持金属密封垫的弹性。</p>
+        </div>
+      </div>
+
+      <div class="maint-card fade-in">
+        <div class="maint-icon-wrap"><i class="fas fa-filter"></i></div>
+        <div class="maint-content">
+          <span class="maint-freq freq-weekly">每周</span>
+          <div class="maint-title">浸泡清洁手柄</div>
+          <p class="maint-desc">将手柄和滤篮浸泡在清洁粉溶液中15-30分钟，彻底溶解油脂，然后彻底冲洗干净后再使用。</p>
+        </div>
+      </div>
+
+      <div class="maint-card fade-in">
+        <div class="maint-icon-wrap"><i class="fas fa-flask"></i></div>
+        <div class="maint-content">
+          <span class="maint-freq freq-monthly">每月</span>
+          <div class="maint-title">除垢处理</div>
+          <p class="maint-desc">根据所在地区水质硬度，每月至每季度使用专用除垢剂（Descaler）处理水路系统，溶解水垢，防止水路堵塞影响水温和出水量。</p>
+        </div>
+      </div>
+
+      <div class="maint-card fade-in">
+        <div class="maint-icon-wrap"><i class="fas fa-exchange-alt"></i></div>
+        <div class="maint-content">
+          <span class="maint-freq freq-monthly">每月</span>
+          <div class="maint-title">更换水箱滤芯</div>
+          <p class="maint-desc">如咖啡机配备软水滤芯，需按制造商建议定期更换，通常每月或每2个月一次，确保水质纯净软化。</p>
+        </div>
+      </div>
+
+      <div class="maint-card fade-in">
+        <div class="maint-icon-wrap"><i class="fas fa-tools"></i></div>
+        <div class="maint-content">
+          <span class="maint-freq freq-quarterly">每季度</span>
+          <div class="maint-title">更换密封垫与滤网</div>
+          <p class="maint-desc">组头密封垫（Gasket）和滤篮随使用时间老化，定期检查并更换，防止漏水、漏气，维持稳定的萃取压力。</p>
+        </div>
+      </div>
+
+      <div class="maint-card fade-in">
+        <div class="maint-icon-wrap"><i class="fas fa-cog"></i></div>
+        <div class="maint-content">
+          <span class="maint-freq freq-quarterly">每季度</span>
+          <div class="maint-title">磨豆机刀盘清洁</div>
+          <p class="maint-desc">用专用磨豆机清洁颗粒（如Grindz）通过刀盘，吸附残留油脂和细粉；每年或每研磨50公斤咖啡豆后检查刀盘磨损情况。</p>
+        </div>
+      </div>
+
+      <div class="maint-card fade-in">
+        <div class="maint-icon-wrap"><i class="fas fa-snowflake"></i></div>
+        <div class="maint-content">
+          <span class="maint-freq freq-daily">每日</span>
+          <div class="maint-title">咖啡豆的正确储存</div>
+          <p class="maint-desc">将咖啡豆存放在密封避光容器中，室温保存（非冰箱），远离热源和潮湿。烘焙后2-4周内使用完毕，避免氧化陈化。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <i class="fas fa-mug-hot"></i>
+    咖啡机百科
+  </div>
+  <p class="footer-tagline">探索每一杯完美咖啡背后的艺术与科学</p>
+  <ul class="footer-links">
+    <li><a href="#history">咖啡机历史</a></li>
+    <li><a href="#types">咖啡机类型</a></li>
+    <li><a href="#howItWorks">工作原理</a></li>
+    <li><a href="#beans">咖啡豆知识</a></li>
+    <li><a href="#brewing">冲泡参数</a></li>
+    <li><a href="#buying">选购指南</a></li>
+    <li><a href="#maintenance">保养技巧</a></li>
+  </ul>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2024 咖啡机百科 · 用知识冲泡每一杯好咖啡</p>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<div id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</div>
+
+<script>
+// ===== MOBILE MENU =====
+function toggleMenu() {
+  const nav = document.getElementById('navLinks');
+  const ham = document.getElementById('hamburger');
+  nav.classList.toggle('open');
+  ham.classList.toggle('open');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  });
+});
+
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate param bars when visible
+      const bars = entry.target.querySelectorAll('.param-bar');
+      bars.forEach(bar => {
+        setTimeout(() => bar.classList.add('animated'), 200);
+      });
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+
+// Animate param bars in active panel on load
+setTimeout(() => {
+  document.querySelectorAll('#panel-espresso .param-bar').forEach(bar => bar.classList.add('animated'));
+}, 500);
+
+// ===== ACTIVE NAV =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + entry.target.id) {
+          link.classList.add('active');
+        }
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(s => navObserver.observe(s));
+
+// ===== SCROLL TO TOP =====
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  if (window.scrollY > 500) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+// ===== BREWING TABS =====
+function switchBrewing(id) {
+  document.querySelectorAll('.brewing-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.brewing-panel').forEach(p => p.classList.remove('active'));
+
+  event.target.classList.add('active');
+  const panel = document.getElementById('panel-' + id);
+  panel.classList.add('active');
+
+  // Animate param bars in new panel
+  setTimeout(() => {
+    panel.querySelectorAll('.param-bar').forEach(bar => {
+      bar.classList.remove('animated');
+      void bar.offsetWidth; // reflow
+      bar.classList.add('animated');
+    });
+  }, 50);
+}
+
+// ===== STAGGERED FADE DELAYS =====
+document.querySelectorAll('.types-grid .type-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.1) + 's';
+});
+
+document.querySelectorAll('.maintenance-grid .maint-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.08) + 's';
+});
+
+document.querySelectorAll('.origins-grid .origin-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.07) + 's';
+});
+</script>
+</body>
+</html>
